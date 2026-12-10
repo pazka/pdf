@@ -9,7 +9,7 @@ Three layers. All run in CI on every PR (`.github/workflows/ci.yml`); a red laye
 | Visual | `bash visual/run.sh <image>` | every use case below in a real Chrome, at 3 widths, against baselines |
 
 On the owner's laptop nothing is installed on the host: run the first two inside the pinned Node
-image (`docker run --rm -v "$PWD:/src" -w /src node:26.13.1-trixie-slim … npm ci && npm run build && npm test`).
+image (`docker run --rm -v "$PWD:/src" -w /src node:26.15.0-trixie-slim … npm ci && npm run build && npm test`).
 
 ## Unit tests (`test/`)
 - `engine.test.js`: `web/js/engine.js` through MuPDF, the same code the browser runs. Every test
