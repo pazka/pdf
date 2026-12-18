@@ -35,6 +35,15 @@ jobs:
         run: node test/fixture.mjs --check
       - name: No critical advisory in what ships to the browser
         run: npm audit --omit=dev --audit-level=critical
+      - name: Every engine mutation is killed by a test (test/mutations.sh)
+        # A MuPDF update merges itself on green CI: this proves the engine tests still catch each
+        # behaviour they pin. Any line other than "killed" (SURVIVED, NOT FOUND) fails the job.
+        run: |
+          set -o pipefail
+          sh test/mutations.sh | tee mutations.txt
+          git diff --exit-code -- web/js/engine.js
+          test "$(grep -c '^killed ' mutations.txt)" -gt 0
+          if grep -v '^killed ' mutations.txt; then echo "::error::a mutation was not killed (see above)"; exit 1; fi
 
   image:
     needs: test
