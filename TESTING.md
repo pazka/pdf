@@ -47,7 +47,8 @@ image (`docker run --rm -v "$PWD:/src" -w /src node:26.15.0-trixie-slim … npm 
   rotation, alignment, Resources copy, run joining, font flags, centring, subsetting, the three
   redaction options that would remove pictures or drawings, stroke and fill opacity, rotated text,
   the eraser's outline, width 0): each one must
-  make a test fail. Run it, and add a line to it, when adding a behaviour to the engine.
+  make a test fail. CI runs it in the `test` job and fails on any line that is not `killed`
+  (`SURVIVED`, or `NOT FOUND` after the engine changed). Add a line to it when adding a behaviour to the engine.
 - `server.test.js`: `/healthz` (engine and fonts present), strict CSP, WebAssembly and font content
   types, revalidation, brotli, no dotfile / traversal / listing, read-only methods.
 - `log.test.js`: the JSON log lines (startup, errors, request lines) and that no path or query
