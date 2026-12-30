@@ -31,6 +31,8 @@ jobs:
       - run: npm ci --no-audit   # frozen lockfile, no install scripts, ≥ 7-day release age (.npmrc)
       - run: npm run build
       - run: npm test
+      - name: Release pipeline tests (version guard of release.yml; need git, so not in the image build)
+        run: node --test .github/release/version.test.mjs
       - name: The committed visual fixture is the one the code builds (same texts, same pages)
         run: node test/fixture.mjs --check
       - name: No critical advisory in what ships to the browser
